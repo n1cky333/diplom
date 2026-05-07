@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Maison — Изысканная кухня</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     HEADER
+══════════════════════════════════ -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="#hero" class="logo">
+      <span class="logo-main">La Maison</span>
+      <span class="logo-sub">Restaurant &amp; Bar</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#about">О нас</a>
+      <a href="#menu-preview">Меню</a>
+      <a href="#booking">Бронирование</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="nav-reserve-btn" onclick="scrollToBooking()">Забронировать стол</button>
+    <button class="burger" id="burger" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Мобильное меню -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about"        onclick="closeMobileMenu()">О нас</a>
+  <a href="#menu-preview" onclick="closeMobileMenu()">Меню</a>
+  <a href="#booking"      onclick="closeMobileMenu()">Бронирование</a>
+  <a href="#contacts"     onclick="closeMobileMenu()">Контакты</a>
+</div>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-tag">Добро пожаловать в</p>
+    <h1 class="hero-title">La <em>Maison</em></h1>
+    <p class="hero-subtitle">Гастрономическое путешествие<br>в сердце французской кухни</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="scrollToBooking()">Забронировать стол</button>
+      <a href="#menu-preview" class="btn-ghost">Смотреть меню</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge">
+        <span class="badge-num">12+</span>
+        <span class="badge-label">лет опыта</span>
+      </div>
+      <span class="badge-sep">✦</span>
+      <div class="badge">
+        <span class="badge-num">50+</span>
+        <span class="badge-label">блюд</span>
+      </div>
+      <span class="badge-sep">✦</span>
+      <div class="badge">
+        <span class="badge-num">5★</span>
+        <span class="badge-label">рейтинг</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" id="hero-scroll" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+    <span>Прокрутите вниз</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     О НАС
+══════════════════════════════════ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="section-tag">Наша история</span>
+        <h2 class="section-title">Искусство<br><em>настоящей</em> кухни</h2>
+        <p>Ресторан <strong>La Maison</strong> основан в 2012 году и с первых дней несёт традиции классической французской гастрономии. Каждое блюдо — это баланс вкусов, созданный с уважением к продукту и гостю.</p>
+        <p>Наш шеф-повар Жан-Люк Бернар привёз рецепты из Лиона и Парижа, бережно адаптировав их к лучшим локальным ингредиентам сезона.</p>
+        <div class="about-features">
+          <div class="feature"><div class="feature-icon">🌿</div><span>Фермерские продукты</span></div>
+          <div class="feature"><div class="feature-icon">🍷</div><span>Авторные вина</span></div>
+          <div class="feature"><div class="feature-icon">👨‍🍳</div><span>Мишленовский опыт</span></div>
+        </div>
+      </div>
+      <div class="about-visual reveal reveal-right">
+        <div class="about-img-frame">
+          <div class="about-img-inner">
+            <div class="about-img-placeholder">
+              <div class="plate-art">
+                <div class="plate-ring r1"></div>
+                <div class="plate-ring r2"></div>
+                <div class="plate-ring r3"></div>
+                <div class="plate-center">✦</div>
+              </div>
+            </div>
+          </div>
+          <div class="about-img-badge">
+            <span>С</span><strong>2012</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     МЕНЮ
+══════════════════════════════════ -->
+<section class="menu-preview" id="menu-preview">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Наше меню</span>
+      <h2 class="section-title">Фирменные <em>блюда</em></h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <div class="menu-card-icon">🥩</div>
+        <h3>Confit de Canard</h3>
+        <div class="menu-divider"></div>
+        <p>Конфи из утки с трюфельным пюре и соусом из красного вина</p>
+        <span class="price">2 890 ₽</span>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-icon">🐟</div>
+        <h3>Sole Meunière</h3>
+        <div class="menu-divider"></div>
+        <p>Морской язык в масле с каперсами, лимоном и свежей зеленью</p>
+        <span class="price">3 450 ₽</span>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-icon">🥗</div>
+        <h3>Salade Niçoise</h3>
+        <div class="menu-divider"></div>
+        <p>Классический ницский салат с тунцом, оливками и анчоусами</p>
+        <span class="price">1 290 ₽</span>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-icon">🍮</div>
+        <h3>Crème Brûlée</h3>
+        <div class="menu-divider"></div>
+        <p>Ванильный крем-брюле с карамельной корочкой и свежими ягодами</p>
+        <span class="price">890 ₽</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     БРОНИРОВАНИЕ
+══════════════════════════════════ -->
+<section class="booking-section" id="booking">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Резервирование</span>
+      <h2 class="section-title">Забронировать <em>стол</em></h2>
+      <p class="section-desc">Выберите дату, время и стол на интерактивной схеме нашего зала</p>
+    </div>
+
+    <div class="booking-wrapper reveal">
+
+      <!-- ШАГ 1: Параметры визита -->
+      <div class="booking-step active" id="step-1">
+        <div class="step-indicator">
+          <div class="step-item">
+            <div class="step-num active" id="snum-1">1</div>
+            <div class="step-label">
+              <strong>Параметры</strong>
+              <span>Дата, время, гости</span>
+            </div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-item">
+            <div class="step-num" id="snum-2">2</div>
+            <div class="step-label">
+              <strong>Выбор стола</strong>
+              <span>Схема зала</span>
+            </div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-item">
+            <div class="step-num" id="snum-3">3</div>
+            <div class="step-label">
+              <strong>Контакты</strong>
+              <span>Ваши данные</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="res-date">Дата визита</label>
+            <input type="date" id="res-date" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="res-time">Время</label>
+            <select id="res-time" class="form-control" required>
+              <option value="">— Выберите время —</option>
+              <option>12:00</option><option>12:30</option>
+              <option>13:00</option><option>13:30</option>
+              <option>14:00</option><option>14:30</option>
+              <option>15:00</option><option>15:30</option>
+              <option>17:00</option><option>17:30</option>
+              <option>18:00</option><option>18:30</option>
+              <option>19:00</option><option>19:30</option>
+              <option>20:00</option><option>20:30</option>
+              <option>21:00</option><option>21:30</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="res-guests">Количество гостей</label>
+            <select id="res-guests" class="form-control" required>
+              <option value="">— Гостей —</option>
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6</option>
+              <option>7</option><option>8</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="res-duration">Продолжительность</label>
+            <select id="res-duration" class="form-control">
+              <option value="60">1 час</option>
+              <option value="90">1.5 часа</option>
+              <option value="120" selected>2 часа</option>
+              <option value="180">3 часа</option>
+              <option value="240">4 часа</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="btn-primary" onclick="goToStep2()">
+            Выбрать стол <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ШАГ 2: Схема зала -->
+      <div class="booking-step" id="step-2">
+        <div class="step-indicator">
+          <div class="step-item">
+            <div class="step-num done">✓</div>
+            <div class="step-label"><strong>Параметры</strong><span>Дата, время, гости</span></div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-item">
+            <div class="step-num active">2</div>
+            <div class="step-label"><strong>Выбор стола</strong><span>Схема зала</span></div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-label"><strong>Контакты</strong><span>Ваши данные</span></div>
+          </div>
+        </div>
+
+        <div class="floor-plan-wrapper">
+          <div class="floor-plan-legend">
+            <span class="legend-item free">Свободен</span>
+            <span class="legend-item occupied">Занят / мало мест</span>
+            <span class="legend-item selected">Выбран</span>
+          </div>
+          <div class="floor-plan" id="floor-plan">
+            <div class="floor-plan-loading" id="floor-loading">
+              <div class="spinner"></div>
+              <p>Загрузка схемы зала…</p>
+            </div>
+            <div class="floor-deco floor-entrance">Вход</div>
+            <div class="floor-deco floor-bar">Бар</div>
+            <div class="floor-deco floor-window">Окна</div>
+          </div>
+          <div class="selected-table-info" id="selected-table-info">
+            <p>Нажмите на свободный стол для выбора</p>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-ghost" onclick="goToStep1()">← Назад</button>
+          <button class="btn-primary" id="btn-to-step3" onclick="goToStep3()" disabled>
+            Продолжить <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ШАГ 3: Контакты -->
+      <div class="booking-step" id="step-3">
+        <div class="step-indicator">
+          <div class="step-item">
+            <div class="step-num done">✓</div>
+            <div class="step-label"><strong>Параметры</strong><span>Дата, время, гости</span></div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-item">
+            <div class="step-num done">✓</div>
+            <div class="step-label"><strong>Выбор стола</strong><span>Схема зала</span></div>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-item">
+            <div class="step-num active">3</div>
+            <div class="step-label"><strong>Контакты</strong><span>Ваши данные</span></div>
+          </div>
+        </div>
+
+        <div class="booking-summary" id="booking-summary"></div>
+
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label for="c-name">Имя и фамилия</label>
+            <input type="text" id="c-name" class="form-control" placeholder="Иван Иванов" required />
+          </div>
+          <div class="form-group">
+            <label for="c-phone">Телефон</label>
+            <input type="tel" id="c-phone" class="form-control" placeholder="+7 (999) 000-00-00" required />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email</label>
+            <input type="email" id="c-email" class="form-control" placeholder="ivan@example.com" required />
+          </div>
+          <div class="form-group form-full">
+            <label for="c-request">Особые пожелания <span style="color:var(--muted);font-size:.85em">(необязательно)</span></label>
+            <textarea id="c-request" class="form-control" placeholder="Аллергии, пожелания по сервировке, украшение стола…"></textarea>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-ghost" onclick="goToStep2()">← Назад</button>
+          <button class="btn-primary" id="btn-submit" onclick="submitReservation()">
+            <span id="submit-text">Подтвердить бронирование</span>
+            <div class="btn-loader hidden" id="btn-loader"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ШАГ 4: Успех -->
+      <div class="booking-step" id="step-success">
+        <div class="success-animation">
+          <div class="success-circle">
+            <svg viewBox="0 0 52 52" fill="none">
+              <path d="M14 27l7 7 17-18" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Бронирование подтверждено!</h3>
+          <p id="success-message">Ваш стол успешно забронирован. Ждём вас!</p>
+          <button class="btn-primary" onclick="resetBooking()">Забронировать ещё раз</button>
+        </div>
+      </div>
+
+    </div><!-- /.booking-wrapper -->
+  </div><!-- /.container -->
+</section>
+
+<!-- ══════════════════════════════════
+     ЧАСЫ РАБОТЫ
+══════════════════════════════════ -->
+<section class="hours-section">
+  <div class="container">
+    <div class="hours-grid reveal">
+      <div class="hours-info">
+        <span class="section-tag">Режим работы</span>
+        <h2 class="section-title">Мы открыты<br><em>каждый день</em></h2>
+      </div>
+      <div class="hours-table">
+        <div class="hours-row">
+          <span>Понедельник — Пятница</span>
+          <span>12:00 — 23:00</span>
+        </div>
+        <div class="hours-row">
+          <span>Суббота — Воскресенье</span>
+          <span>11:00 — 00:00</span>
+        </div>
+        <div class="hours-row accent">
+          <span>Кухня работает до</span>
+          <span>22:30</span>
+        </div>
+      </div>
+      <div class="hours-reserve">
+        <p>Резервации принимаются<br>с 10:00 до 21:00 ежедневно</p>
+        <a href="tel:+74951234567" class="btn-primary">+7 (495) 123-45-67</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     КОНТАКТЫ
+══════════════════════════════════ -->
+<section class="contacts" id="contacts">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Как нас найти</span>
+      <h2 class="section-title">Контакты</h2>
+    </div>
+    <div class="contacts-grid reveal">
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <h4>Адрес</h4>
+        <p>ул. Арбат, 24<br>Москва, 119002</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h4>Телефон</h4>
+        <p>+7 (495) 123-45-67<br>+7 (495) 765-43-21</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h4>Email</h4>
+        <p>info@lamaison.ru<br>reserve@lamaison.ru</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🚇</div>
+        <h4>Метро</h4>
+        <p>Арбатская (5 мин)<br>Смоленская (7 мин)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-main">La Maison</span>
+        <span class="logo-sub">Restaurant &amp; Bar</span>
+        <p>Изысканная французская кухня<br>в сердце Москвы с 2012 года</p>
+      </div>
+      <nav class="footer-links">
+        <a href="#about">О ресторане</a>
+        <a href="#menu-preview">Меню</a>
+        <a href="#booking">Бронирование</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 La Maison Restaurant. Все права защищены.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

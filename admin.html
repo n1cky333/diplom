@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Maison — Администратор</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:      #0c0b09; --bg-2: #111009; --bg-3: #181610; --bg-c: #151309;
+      --gold:    #c9a84c; --gold-lt: #e2c47a; --gold-dk: #9a7a2f;
+      --cream:   #f5ede0; --cream-d: #d4c5ae; --muted: #7a7260; --muted-lt: #9a8f7a;
+      --border:  rgba(201,168,76,.2); --border-lt: rgba(201,168,76,.09);
+      --green:   #34c759; --red: #ff3b30; --blue: #0a84ff; --orange: #ff9f0a;
+      --r:       10px; --tr: .3s cubic-bezier(.4,0,.2,1);
+      --ff-d:    'Cormorant Garamond', Georgia, serif;
+      --ff-b:    'Jost', sans-serif;
+      --shadow:  0 8px 32px rgba(0,0,0,.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { height: 100%; }
+    body {
+      font-family: var(--ff-b); background: var(--bg); color: var(--cream-d);
+      font-size: 14px; line-height: 1.6; min-height: 100%; display: flex;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--ff-b); border: none; background: none; }
+    input, select { font-family: var(--ff-b); }
+
+    /* ─── Login ─── */
+    .login-wrap {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; width: 100%;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, #1e1a10, var(--bg));
+    }
+    .login-box {
+      background: var(--bg-c); border: 1px solid var(--border);
+      border-radius: 18px; padding: 52px 48px; width: 100%; max-width: 440px;
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(201,168,76,.08);
+    }
+    .login-logo { font-family: var(--ff-d); font-size: 2.4rem; font-weight: 300; color: var(--cream); }
+    .login-sub  { font-size: .65rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); display: block; margin: 4px 0 36px; }
+    .login-box h2 { font-family: var(--ff-d); font-size: 1.55rem; font-weight: 300; color: var(--cream); margin-bottom: 6px; }
+    .login-box p  { font-size: .82rem; color: var(--muted); margin-bottom: 32px; }
+    .fg   { text-align: left; margin-bottom: 20px; }
+    .fg label { display: block; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+    .fg input {
+      width: 100%; padding: 13px 16px;
+      background: var(--bg-3); border: 1px solid var(--border-lt);
+      border-radius: 6px; color: var(--cream); font-size: .95rem;
+      transition: border-color var(--tr);
+    }
+    .fg input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.12); }
+    .btn-login {
+      width: 100%; padding: 15px;
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold), var(--gold-dk));
+      color: #0c0b09; font-size: .8rem; font-weight: 500; letter-spacing: .13em;
+      text-transform: uppercase; border-radius: 3px; transition: var(--tr); margin-top: 4px;
+    }
+    .btn-login:hover { opacity: .9; transform: translateY(-1px); box-shadow: 0 8px 28px rgba(201,168,76,.3); }
+    .login-err { margin-top: 16px; color: var(--red); font-size: .82rem; min-height: 20px; }
+
+    /* ─── Dashboard ─── */
+    .dash { display: none; width: 100%; min-height: 100vh; }
+    .dash.on { display: flex; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 252px; flex-shrink: 0;
+      background: var(--bg-2); border-right: 1px solid var(--border-lt);
+      display: flex; flex-direction: column;
+      padding: 0;
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    }
+    .sb-logo { padding: 28px 24px 24px; border-bottom: 1px solid var(--border-lt); }
+    .sb-logo .logo-main { font-family: var(--ff-d); font-size: 1.6rem; font-weight: 300; color: var(--cream); display: block; }
+    .sb-logo .logo-sub  { font-size: .58rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); display: block; margin-top: 3px; }
+    .sb-tag  { padding: 20px 20px 8px; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .sb-nav  { padding: 0 12px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+    .nav-i {
+      display: flex; align-items: center; gap: 11px;
+      padding: 11px 14px; border-radius: 8px;
+      font-size: .82rem; color: var(--muted-lt); transition: var(--tr); cursor: pointer;
+    }
+    .nav-i:hover  { background: var(--bg-3); color: var(--cream-d); }
+    .nav-i.on     { background: rgba(201,168,76,.12); color: var(--gold); }
+    .nav-i .ico   { width: 20px; text-align: center; font-size: .95rem; flex-shrink: 0; }
+    .sb-bottom { padding: 16px 12px 20px; border-top: 1px solid var(--border-lt); margin-top: auto; }
+    .sb-admin-info { padding: 10px 14px; font-size: .78rem; color: var(--muted); margin-bottom: 10px; }
+    .btn-logout {
+      width: 100%; padding: 10px 14px; text-align: center;
+      background: rgba(255,59,48,.08); border: 1px solid rgba(255,59,48,.2);
+      color: var(--red); border-radius: 7px;
+      font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; transition: var(--tr);
+    }
+    .btn-logout:hover { background: rgba(255,59,48,.16); }
+
+    /* Main */
+    .main { flex: 1; overflow-y: auto; padding: 40px 48px; background: var(--bg); }
+    .pg-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 32px; flex-wrap: wrap; gap: 16px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border-lt);
+    }
+    .pg-hd h1 { font-family: var(--ff-d); font-size: 2.2rem; font-weight: 300; color: var(--cream); }
+    .pg-date  { font-size: .75rem; color: var(--muted); letter-spacing: .06em; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-bottom: 36px; }
+    .sc {
+      background: var(--bg-c); border: 1px solid var(--border-lt); border-radius: var(--r); padding: 22px 20px;
+      transition: border-color var(--tr), transform var(--tr);
+    }
+    .sc:hover { border-color: var(--border); transform: translateY(-3px); }
+    .sc .lbl { font-size: .67rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .sc .num { font-family: var(--ff-d); font-size: 2.4rem; font-weight: 300; color: var(--cream); line-height: 1; }
+    .sc .sub { font-size: .72rem; color: var(--muted); margin-top: 5px; }
+    .sc.gold .num { color: var(--gold); }
+    .sc.green .num { color: var(--green); }
+
+    /* Filter bar */
+    .fbar {
+      display: flex; gap: 14px; margin-bottom: 20px;
+      flex-wrap: wrap; align-items: flex-end;
+      background: var(--bg-c); border: 1px solid var(--border-lt);
+      border-radius: var(--r); padding: 20px 24px;
+    }
+    .fg2 { display: flex; flex-direction: column; gap: 6px; }
+    .fg2 label { font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .fg2 input, .fg2 select {
+      padding: 9px 13px; background: var(--bg-3); border: 1px solid var(--border-lt);
+      border-radius: 6px; color: var(--cream); font-size: .85rem; min-width: 140px;
+      transition: border-color var(--tr);
+    }
+    .fg2 input:focus, .fg2 select:focus { outline: none; border-color: var(--gold); }
+    .fg2 select option { background: var(--bg-3); }
+    .btn-f {
+      padding: 9px 20px;
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold-dk));
+      color: #0c0b09; font-size: .75rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; border-radius: 4px; transition: var(--tr); align-self: flex-end;
+    }
+    .btn-f:hover { opacity: .9; }
+    .btn-r {
+      padding: 9px 16px; border: 1px solid var(--border-lt);
+      color: var(--muted); border-radius: 4px; font-size: .75rem;
+      align-self: flex-end; transition: var(--tr);
+    }
+    .btn-r:hover { border-color: var(--border); color: var(--cream-d); }
+
+    /* Table */
+    .tbl-wrap { background: var(--bg-c); border: 1px solid var(--border-lt); border-radius: var(--r); overflow: hidden; }
+    .tbl-meta { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--border-lt); }
+    .tbl-meta span { font-size: .75rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; }
+    thead  { background: var(--bg-3); }
+    th {
+      text-align: left; padding: 13px 16px;
+      font-size: .67rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+      font-weight: 500; white-space: nowrap;
+    }
+    td { padding: 13px 16px; border-top: 1px solid var(--border-lt); vertical-align: middle; }
+    tbody tr { transition: background var(--tr); }
+    tbody tr:hover { background: rgba(201,168,76,.02); }
+    .empty-r td { text-align: center; color: var(--muted); padding: 44px; font-size: .88rem; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 20px;
+      font-size: .68rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge::before { content: ''; display: block; width: 5px; height: 5px; border-radius: 50%; }
+    .bp { background: rgba(255,159,10,.12); color: var(--orange); }
+    .bp::before { background: var(--orange); }
+    .bc { background: rgba(52,199,89,.12); color: var(--green); }
+    .bc::before { background: var(--green); }
+    .bx { background: rgba(255,59,48,.12); color: var(--red); }
+    .bx::before { background: var(--red); }
+    .bd { background: rgba(10,132,255,.12); color: var(--blue); }
+    .bd::before { background: var(--blue); }
+
+    /* Action buttons */
+    .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ba {
+      padding: 5px 11px; border-radius: 5px;
+      font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; transition: var(--tr); font-family: var(--ff-b);
+    }
+    .ba-ok { background: rgba(52,199,89,.1); color: var(--green); border: 1px solid rgba(52,199,89,.2); }
+    .ba-ok:hover { background: rgba(52,199,89,.2); }
+    .ba-done { background: rgba(10,132,255,.1); color: var(--blue); border: 1px solid rgba(10,132,255,.2); }
+    .ba-done:hover { background: rgba(10,132,255,.2); }
+    .ba-no { background: rgba(255,159,10,.1); color: var(--orange); border: 1px solid rgba(255,159,10,.2); }
+    .ba-no:hover { background: rgba(255,159,10,.2); }
+    .ba-del { background: rgba(255,59,48,.1); color: var(--red); border: 1px solid rgba(255,59,48,.2); }
+    .ba-del:hover { background: rgba(255,59,48,.2); }
+
+    .special-req { font-size: .75rem; color: var(--muted); font-style: italic; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .special-req:not(:empty)::before { content: '✎ '; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+      padding: 13px 22px; border-radius: var(--r); font-size: .85rem; max-width: 340px;
+      transform: translateY(80px); opacity: 0;
+      transition: transform .4s, opacity .4s; pointer-events: none;
+    }
+    .toast.show { transform: none; opacity: 1; }
+    .toast.success { background: #0d2011; border: 1px solid var(--green); color: var(--green); }
+    .toast.error   { background: #200d0d; border: 1px solid var(--red);   color: var(--red);   }
+    .toast.info    { background: var(--bg-c); border: 1px solid var(--gold); color: var(--gold); }
+
+    @media (max-width: 1200px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 900px)  { .stats { grid-template-columns: repeat(2, 1fr); } .main { padding: 24px; } }
+    @media (max-width: 768px)  {
+      .sidebar { display: none; }
+      th:nth-child(n+7), td:nth-child(n+7) { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Экран входа -->
+<div class="login-wrap" id="login-wrap">
+  <div class="login-box">
+    <span class="login-logo">La Maison</span>
+    <span class="login-sub">Admin Panel</span>
+    <h2>Войти в систему</h2>
+    <p>Панель управления бронированиями</p>
+    <div class="fg">
+      <label for="l-login">Логин</label>
+      <input id="l-login" type="text" placeholder="admin" autocomplete="username" />
+    </div>
+    <div class="fg">
+      <label for="l-pass">Пароль</label>
+      <input id="l-pass" type="password" placeholder="••••••••" autocomplete="current-password"
+             onkeydown="if(event.key==='Enter') doLogin()" />
+    </div>
+    <button class="btn-login" onclick="doLogin()">Войти</button>
+    <div class="login-err" id="login-err"></div>
+  </div>
+</div>
+
+<!-- Дашборд -->
+<div class="dash" id="dash">
+
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <span class="logo-main">La Maison</span>
+      <span class="logo-sub">Administration</span>
+    </div>
+    <div class="sb-tag">Навигация</div>
+    <nav class="sb-nav">
+      <div class="nav-i on" onclick="setPage('res',this)">
+        <span class="ico">📋</span> Бронирования
+      </div>
+      <div class="nav-i" onclick="setPage('stats',this)">
+        <span class="ico">📊</span> Статистика
+      </div>
+      <a class="nav-i" href="/" target="_blank">
+        <span class="ico">🌐</span> Открыть сайт
+      </a>
+    </nav>
+    <div class="sb-bottom">
+      <div class="sb-admin-info">👤 <span id="admin-name">admin</span></div>
+      <button class="btn-logout" onclick="doLogout()">Выйти из системы</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="pg-hd">
+      <h1 id="pg-title">Бронирования</h1>
+      <span class="pg-date" id="pg-date"></span>
+    </div>
+
+    <!-- Статистика -->
+    <div class="stats" id="stats-grid">
+      <div class="sc gold">
+        <div class="lbl">Всего активных</div>
+        <div class="num" id="s-total">—</div>
+        <div class="sub">броней</div>
+      </div>
+      <div class="sc">
+        <div class="lbl">Сегодня</div>
+        <div class="num" id="s-today">—</div>
+        <div class="sub">визитов</div>
+      </div>
+      <div class="sc">
+        <div class="lbl">Ожидают</div>
+        <div class="num" id="s-pending">—</div>
+        <div class="sub">подтверждения</div>
+      </div>
+      <div class="sc">
+        <div class="lbl">Клиентов</div>
+        <div class="num" id="s-customers">—</div>
+        <div class="sub">в базе</div>
+      </div>
+      <div class="sc green">
+        <div class="lbl">Зон зала</div>
+        <div class="num" id="s-zones">—</div>
+        <div class="sub">table_zones</div>
+      </div>
+    </div>
+
+    <!-- Фильтры -->
+    <div class="fbar">
+      <div class="fg2">
+        <label>Дата</label>
+        <input type="date" id="f-date" />
+      </div>
+      <div class="fg2">
+        <label>Статус</label>
+        <select id="f-status">
+          <option value="">Все статусы</option>
+          <option value="pending">Ожидает</option>
+          <option value="confirmed">Подтверждено</option>
+          <option value="cancelled">Отменено</option>
+          <option value="completed">Завершено</option>
+        </select>
+      </div>
+      <button class="btn-f" onclick="loadRes()">Применить</button>
+      <button class="btn-r" onclick="resetF()">Сбросить</button>
+    </div>
+
+    <!-- Таблица броней -->
+    <div class="tbl-wrap">
+      <div class="tbl-meta">
+        <span id="res-count">Загрузка…</span>
+      </div>
+      <table id="res-tbl">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Гость</th>
+            <th>Телефон</th>
+            <th>Стол</th>
+            <th>Зона</th>
+            <th>Дата</th>
+            <th>Время</th>
+            <th>Гостей</th>
+            <th>Пожелания</th>
+            <th>Статус</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="res-body">
+          <tr class="empty-r"><td colspan="11">Загрузка…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── Toast ── */
+function toast(msg, type = 'info', ms = 3500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = `toast ${type} show`;
+  clearTimeout(t._t); t._t = setTimeout(() => { t.className = 'toast'; }, ms);
+}
+
+/* ── Date display ── */
+document.getElementById('pg-date').textContent =
+  new Date().toLocaleDateString('ru-RU', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+/* ── Auth ── */
+async function doLogin() {
+  const login    = document.getElementById('l-login').value.trim();
+  const password = document.getElementById('l-pass').value;
+  const err      = document.getElementById('login-err');
+  err.textContent = '';
+  if (!login || !password) { err.textContent = 'Введите логин и пароль'; return; }
+  try {
+    const r = await fetch('/api/admin/login', {
+      method: 'POST', credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ login, password }),
+    });
+    const d = await r.json();
+    if (!d.success) throw new Error(d.message);
+    showDash(login);
+  } catch(e) { err.textContent = e.message; }
+}
+
+async function doLogout() {
+  await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' });
+  document.getElementById('login-wrap').style.display = 'flex';
+  document.getElementById('dash').classList.remove('on');
+}
+
+function showDash(login) {
+  document.getElementById('login-wrap').style.display = 'none';
+  document.getElementById('dash').classList.add('on');
+  document.getElementById('admin-name').textContent = login;
+  loadStats(); loadRes();
+}
+
+(async function checkSession() {
+  try {
+    const r = await fetch('/api/admin/check', { credentials: 'include' });
+    const d = await r.json();
+    if (d.success) showDash(d.login);
+  } catch(_) {}
+})();
+
+/* ── Navigation ── */
+function setPage(name, el) {
+  document.querySelectorAll('.nav-i').forEach(n => n.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('pg-title').textContent =
+    { res: 'Бронирования', stats: 'Статистика' }[name] || 'Панель';
+}
+
+/* ── Stats ── */
+async function loadStats() {
+  try {
+    const r = await fetch('/api/admin/stats', { credentials: 'include' });
+    const d = await r.json();
+    if (!d.success) return;
+    const s = d.stats;
+    document.getElementById('s-total').textContent     = s.total;
+    document.getElementById('s-today').textContent     = s.today;
+    document.getElementById('s-pending').textContent   = s.pending;
+    document.getElementById('s-customers').textContent = s.customers;
+    document.getElementById('s-zones').textContent     = s.zones;
+  } catch(_) {}
+}
+
+/* ── Reservations ── */
+async function loadRes() {
+  const date   = document.getElementById('f-date').value;
+  const status = document.getElementById('f-status').value;
+  const params = new URLSearchParams();
+  if (date)   params.set('date', date);
+  if (status) params.set('status', status);
+
+  const tbody = document.getElementById('res-body');
+  tbody.innerHTML = '<tr class="empty-r"><td colspan="11">Загрузка…</td></tr>';
+  document.getElementById('res-count').textContent = 'Загрузка…';
+
+  try {
+    const r = await fetch('/api/admin/reservations?' + params, { credentials: 'include' });
+    const d = await r.json();
+    if (!d.success) throw new Error(d.message);
+
+    const rows = d.reservations;
+    document.getElementById('res-count').textContent = `Найдено: ${rows.length} записей`;
+
+    if (!rows.length) {
+      tbody.innerHTML = '<tr class="empty-r"><td colspan="11">Бронирований не найдено</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows.map(r => {
+      const badgeClass = { pending:'bp', confirmed:'bc', cancelled:'bx', completed:'bd' }[r.status_code] || 'bp';
+      return `
+        <tr>
+          <td style="color:var(--muted);font-size:.78rem">#${r.reservation_id}</td>
+          <td>
+            <div style="color:var(--cream);font-weight:500;font-size:.88rem">${esc(r.full_name)}</div>
+            <div style="color:var(--muted);font-size:.75rem">${esc(r.email)}</div>
+          </td>
+          <td><a href="tel:${esc(r.phone)}" style="color:var(--cream-d);font-size:.85rem">${esc(r.phone)}</a></td>
+          <td>
+            <span style="color:var(--gold);font-weight:500">№${r.table_number}</span>
+            <span style="color:var(--muted);font-size:.75rem"> · ${r.seats_count}м</span>
+          </td>
+          <td style="color:var(--muted-lt);font-size:.82rem">${esc(r.zone_name)}</td>
+          <td style="white-space:nowrap;font-size:.85rem">${fmtDate(r.reservation_date)}</td>
+          <td style="white-space:nowrap;font-weight:500">${r.reservation_time.slice(0,5)}</td>
+          <td style="text-align:center">${r.guests_count}</td>
+          <td><span class="special-req" title="${esc(r.special_requests||'')}">${esc(r.special_requests||'')}</span></td>
+          <td><span class="badge ${badgeClass}">${esc(r.status_name)}</span></td>
+          <td>
+            <div class="acts">
+              ${r.status_code==='pending' ? `<button class="ba ba-ok"   onclick="chStatus(${r.reservation_id},'confirmed')">✓ Подтв.</button>` : ''}
+              ${!['completed','cancelled'].includes(r.status_code) ? `<button class="ba ba-done" onclick="chStatus(${r.reservation_id},'completed')">✔ Завершить</button>` : ''}
+              ${r.status_code!=='cancelled' ? `<button class="ba ba-no"  onclick="chStatus(${r.reservation_id},'cancelled')">✕ Отмена</button>` : ''}
+              <button class="ba ba-del" onclick="delRes(${r.reservation_id})">🗑</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch(e) {
+    tbody.innerHTML = `<tr class="empty-r"><td colspan="11">Ошибка: ${esc(e.message)}</td></tr>`;
+    document.getElementById('res-count').textContent = 'Ошибка загрузки';
+  }
+}
+
+function resetF() {
+  document.getElementById('f-date').value   = '';
+  document.getElementById('f-status').value = '';
+  loadRes();
+}
+
+/* ── Actions ── */
+async function chStatus(id, status) {
+  try {
+    const r = await fetch(`/api/admin/reservations/${id}/status`, {
+      method: 'PATCH', credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status }),
+    });
+    const d = await r.json();
+    if (!d.success) throw new Error(d.message);
+    toast(d.message, 'success');
+    loadRes(); loadStats();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+async function delRes(id) {
+  if (!confirm(`Удалить бронирование #${id}? Действие необратимо.`)) return;
+  try {
+    const r = await fetch(`/api/admin/reservations/${id}`, { method:'DELETE', credentials:'include' });
+    const d = await r.json();
+    if (!d.success) throw new Error(d.message);
+    toast(d.message, 'success');
+    loadRes(); loadStats();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+/* ── Helpers ── */
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function fmtDate(s) {
+  if (!s) return '—';
+  return new Date(s+'T00:00:00').toLocaleDateString('ru-RU', { day:'numeric', month:'short', year:'numeric' });
+}
+</script>
+</body>
+</html>
